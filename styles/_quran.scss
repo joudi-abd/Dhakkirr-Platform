@@ -1,0 +1,304 @@
+.quran-hero {
+  padding-bottom: 104px;
+}
+
+.quran-search {
+  display: flex;
+  max-width: 850px;
+  min-height: 64px;
+  align-items: center;
+  gap: 13px;
+  margin-top: 34px;
+  padding: 8px 9px 8px 18px;
+  border: 1px solid rgba(201, 164, 92, 0.4);
+  border-radius: 15px;
+  background: var(--ivory);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.16);
+  color: var(--emerald-900);
+
+  > svg {
+    color: var(--gold-700);
+  }
+
+  input {
+    min-width: 0;
+    flex: 1;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-size: 0.96rem;
+
+    &::placeholder { color: #87978f; }
+  }
+
+  button {
+    min-height: 47px;
+    padding-inline: 20px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--gold-500);
+    color: var(--emerald-950);
+    font-weight: 700;
+
+    &:disabled { cursor: not-allowed; opacity: 0.55; }
+  }
+}
+
+.quran-directory {
+  padding-block: 72px 110px;
+}
+
+.directory-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 34px;
+
+  > div span { color: var(--gold-700); font-size: 0.84rem; font-weight: 700; }
+
+  h2 {
+    margin: 6px 0 0;
+    color: var(--emerald-900);
+    font-family: var(--font-arabic);
+    font-size: clamp(2rem, 4vw, 2.7rem);
+  }
+}
+
+.surah-count,
+.reset-button {
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--ivory);
+  color: var(--muted);
+  font-size: 0.83rem;
+}
+
+.reset-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.surah-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.surah-card {
+  position: relative;
+  display: grid;
+  min-height: 144px;
+  align-items: center;
+  grid-template-columns: auto 1fr;
+  gap: 17px;
+  padding: 22px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  background: rgba(255, 253, 247, 0.86);
+  box-shadow: 0 7px 20px rgba(24, 51, 44, 0.045);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+
+  &::after {
+    position: absolute;
+    top: -35px;
+    left: -35px;
+    width: 90px;
+    height: 90px;
+    border: 1px solid rgba(201, 164, 92, 0.15);
+    border-radius: 50%;
+    content: "";
+  }
+
+  &:hover {
+    border-color: rgba(157, 120, 53, 0.48);
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-3px);
+  }
+
+  &__number {
+    display: grid;
+    width: 43px;
+    height: 43px;
+    place-items: center;
+    border: 1px solid rgba(201, 164, 92, 0.5);
+    border-radius: 11px;
+    color: var(--gold-700);
+    font-family: var(--font-arabic);
+  }
+
+  &__title {
+    h3 {
+      margin: 0;
+      color: var(--emerald-900);
+      font-family: var(--font-arabic);
+      font-size: 1.65rem;
+    }
+    > span { color: var(--muted); font-size: 0.75rem; }
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    grid-column: 1 / -1;
+    padding-top: 13px;
+    border-top: 1px solid rgba(11, 61, 50, 0.08);
+    color: var(--muted);
+    font-size: 0.75rem;
+
+    span { display: inline-flex; align-items: center; gap: 5px; }
+  }
+}
+
+.search-results { display: grid; gap: 14px; }
+
+.search-result {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 24px;
+  padding: 24px 28px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--ivory);
+  transition: border-color 180ms ease, transform 180ms ease;
+
+  &:hover { border-color: var(--gold-500); transform: translateX(-3px); }
+
+  &__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border-left: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.82rem;
+
+    strong { color: var(--emerald-900); font-family: var(--font-arabic); font-size: 1.25rem; }
+  }
+
+  p { margin: 0; font-family: var(--font-arabic); font-size: 1.4rem; line-height: 2; }
+}
+
+.surah-page { padding-bottom: 110px; }
+
+.surah-topbar {
+  border-bottom: 1px solid var(--border);
+  background: #eee6d5;
+
+  .container { display: flex; min-height: 48px; align-items: center; justify-content: space-between; }
+  a { display: inline-flex; align-items: center; gap: 7px; color: var(--emerald-800); font-size: 0.83rem; font-weight: 600; }
+  span { color: var(--muted); font-size: 0.78rem; }
+}
+
+.reading-state { margin-block: 70px; }
+
+.surah-heading {
+  padding-block: 54px;
+  background: var(--emerald-950);
+  color: var(--ivory);
+
+  &__inner { display: flex; align-items: center; justify-content: space-between; }
+  h1 { margin: 7px 0 0; font-family: var(--font-arabic); font-size: clamp(3.2rem, 7vw, 5.5rem); line-height: 1.2; }
+  p { margin: 3px 0 0; color: var(--sage); }
+  span { color: var(--gold-300); font-size: 0.84rem; }
+  svg { color: rgba(228, 201, 143, 0.7); }
+}
+
+.audio-player {
+  position: sticky;
+  z-index: 50;
+  top: 82px;
+  border-bottom: 1px solid rgba(201, 164, 92, 0.4);
+  background: rgba(255, 253, 247, 0.95);
+  box-shadow: 0 10px 28px rgba(24, 51, 44, 0.09);
+  backdrop-filter: blur(16px);
+
+  &__inner { display: flex; min-height: 86px; align-items: center; gap: 30px; }
+  &__info { display: flex; min-width: 210px; align-items: center; gap: 12px; }
+  &__info strong, &__info small { display: block; }
+  &__info strong { color: var(--emerald-900); font-size: 0.9rem; }
+  &__info small { margin-top: 3px; color: var(--muted); font-size: 0.7rem; }
+  &__icon { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 50%; background: var(--emerald-100); color: var(--emerald-800); }
+}
+
+.reciter-select {
+  display: flex;
+  min-width: 220px;
+  flex-direction: column;
+  gap: 3px;
+
+  span { color: var(--muted); font-size: 0.67rem; }
+  select { padding: 5px 0; border: 0; outline: 0; background: transparent; color: var(--emerald-900); font-weight: 600; }
+}
+
+.audio-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+
+  button {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: #efe8d9;
+    color: var(--emerald-800);
+
+    &:disabled { cursor: not-allowed; opacity: 0.4; }
+  }
+  button.audio-controls__play { width: 48px; height: 48px; background: var(--emerald-800); color: var(--ivory); }
+  > span { margin-inline-start: 8px; color: var(--muted); font-size: 0.76rem; }
+}
+
+.mushaf {
+  margin-top: 54px;
+  padding: 56px clamp(26px, 7vw, 90px) 46px;
+  border: 1px solid rgba(201, 164, 92, 0.48);
+  border-radius: 24px;
+  background:
+    linear-gradient(rgba(255, 253, 247, 0.94), rgba(255, 253, 247, 0.94)),
+    repeating-linear-gradient(45deg, rgba(11, 61, 50, 0.05) 0 1px, transparent 1px 8px);
+  box-shadow: var(--shadow-md);
+
+  &__header { display: flex; align-items: center; justify-content: center; gap: 25px; padding: 13px 30px; border: 1px solid rgba(201, 164, 92, 0.55); border-radius: 13px; background: #f5eddd; color: var(--gold-700); }
+  &__header h2 { margin: 0; color: var(--emerald-900); font-family: var(--font-arabic); font-size: 2rem; }
+  &__text { color: #152a24; font-family: var(--font-arabic); font-size: clamp(1.7rem, 3.2vw, 2.35rem); line-height: 2.35; text-align: justify; }
+  &__footer { margin-top: 42px; color: var(--gold-700); font-family: var(--font-arabic); font-size: 1.35rem; text-align: center; }
+}
+
+.basmala { margin: 34px 0 26px; color: var(--emerald-900); font-family: var(--font-arabic); font-size: clamp(2rem, 5vw, 3rem); text-align: center; }
+
+.ayah { scroll-margin-top: 190px; border-radius: 8px; transition: background 180ms ease; }
+.ayah b { color: var(--gold-700); font-family: var(--font-arabic); font-size: 0.78em; font-weight: 400; white-space: nowrap; }
+.ayah--active { background: rgba(228, 201, 143, 0.35); }
+
+.spin { animation: spin 900ms linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 860px) {
+  .surah-grid { grid-template-columns: repeat(2, 1fr); }
+  .audio-player { top: 72px; }
+  .audio-player__inner { align-items: stretch; flex-wrap: wrap; gap: 10px 20px; padding-block: 12px; }
+  .audio-player__info { flex: 1; }
+  .reciter-select { order: 3; width: 100%; }
+  .search-result { grid-template-columns: 1fr; }
+  .search-result__meta { border-left: 0; }
+}
+
+@media (max-width: 560px) {
+  .quran-search { align-items: stretch; flex-wrap: wrap; padding: 12px; }
+  .quran-search input { min-height: 44px; }
+  .quran-search button { width: 100%; }
+  .directory-heading { align-items: flex-start; flex-direction: column; }
+  .surah-grid { grid-template-columns: 1fr; }
+  .surah-heading svg { display: none; }
+  .audio-controls > span { display: none; }
+  .mushaf { width: calc(100% - 16px); padding: 32px 22px; }
+  .mushaf__text { text-align: right; }
+}
